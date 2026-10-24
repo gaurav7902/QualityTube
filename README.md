@@ -69,7 +69,8 @@ This means the extension selects the best eligible quality. Enable the YouTube P
 ## Settings
 
 The popup provides two controls:
-and Super Resolution. Leave it off for non-Premium accounts so those entries are skipped before any click.
+
+- **Super Resolution** and **YouTube Premium**. Leave it off for non-Premium accounts so those entries are skipped before any click.
 
 - **Restart after applying quality** is off by default. When enabled, it seeks to 0:00 after YouTube confirms the new quality; it does not start a paused video.
 
