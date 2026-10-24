@@ -3,9 +3,9 @@
 ### Quick Navigation
 
 - [Overview](#overview)
-- [Quick install](#quick-install-developer-mode)
+- [Quick install](#quick-install)
     - [Firefox](#firefox)
-    - [Chrome / Edge / Brave](#chrome--edge--brave)
+    - [Chrome / Edge / Brave](#chrome--edge--brave--chromium-based-browsers)
 - [How it works](#how-it-works)
 - [Settings](#settings)
 - [Packaging](#packaging)
@@ -33,7 +33,7 @@ Available on Microsoft Edge Add-ons Store :)
 Click Here 👉
 [![Edge](https://img.shields.io/badge/Edge-Install-0078D7?logo=microsoft-edge&logoColor=white)](https://microsoftedge.microsoft.com/addons/detail/qualitytube/cckeonfnmginclhnellobafdmfooflgn)
 
-### Chrome / Edge / Brave
+### Chrome / Edge / Brave / Chromium-based browsers
 
 1. Download from the [latest release](https://github.com/gaurav7902/QualityTube/releases/tag/v1.0.9).
 2. Unzip the file to a local folder.
