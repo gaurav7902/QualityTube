@@ -5,9 +5,67 @@
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta
             name="description"
-            content="QualityTube automatically chooses the highest available YouTube quality for every video."
+            content="QualityTube is a free browser extension that automatically selects the highest available video quality on YouTube, after ads finish."
         />
-        <title>QualityTube | Always watch at the best quality</title>
+        <meta name="robots" content="index, follow, max-image-preview:large" />
+        <meta name="author" content="Gaurav" />
+        <meta name="theme-color" content="#f4f1e9" />
+        <link rel="canonical" href="https://gaurav7902.github.io/QualityTube/" />
+        <title>QualityTube | Highest YouTube quality, automatically</title>
+        <meta property="og:locale" content="en_US" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="QualityTube" />
+        <meta
+            property="og:title"
+            content="QualityTube | Highest YouTube quality, automatically"
+        />
+        <meta
+            property="og:description"
+            content="A free browser extension that selects the highest available video quality on YouTube, after ads finish."
+        />
+        <meta property="og:url" content="https://gaurav7902.github.io/QualityTube/" />
+        <meta
+            property="og:image"
+            content="https://gaurav7902.github.io/QualityTube/assets/qualitytube-social-card.png"
+        />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="600" />
+        <meta property="og:image:alt" content="QualityTube automatically selects the highest available YouTube video quality." />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta
+            name="twitter:title"
+            content="QualityTube | Highest YouTube quality, automatically"
+        />
+        <meta
+            name="twitter:description"
+            content="A free browser extension that selects the highest available video quality on YouTube, after ads finish."
+        />
+        <meta
+            name="twitter:image"
+            content="https://gaurav7902.github.io/QualityTube/assets/qualitytube-social-card.png"
+        />
+        <meta name="twitter:image:alt" content="QualityTube automatically selects the highest available YouTube video quality." />
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "SoftwareApplication",
+                "name": "QualityTube",
+                "url": "https://gaurav7902.github.io/QualityTube/",
+                "description": "A free browser extension that automatically selects the highest available video quality on YouTube, after ads finish.",
+                "applicationCategory": "BrowserApplication",
+                "operatingSystem": "Chrome, Firefox, Microsoft Edge",
+                "offers": {
+                    "@type": "Offer",
+                    "price": "0",
+                    "priceCurrency": "USD"
+                },
+                "featureList": [
+                    "Automatically selects the highest available YouTube video quality",
+                    "Waits until ads finish before changing quality",
+                    "Runs locally and does not collect viewing data"
+                ]
+            }
+        </script>
         <link
             rel="icon"
             href="assets/qualitytube-mark.svg"
@@ -45,18 +103,24 @@
             <section class="hero">
                 <div class="hero-copy">
                     <p class="eyebrow">
-                        <span class="status-dot"></span> Set it once. Watch in
-                        full detail.
+                        <span class="status-dot"></span> A free extension for YouTube
                     </p>
-                    <h1>Never settle for <em>Auto.</em></h1>
+                    <h1>Highest YouTube quality. Automatically.</h1>
                     <p class="hero-text">
-                        QualityTube automatically selects the highest available
-                        YouTube quality after the ad finishes, from 1080p to 8K
-                        and beyond.
+                        QualityTube selects the highest available video quality
+                        for each YouTube video, after ads finish.
                     </p>
                     <div class="hero-actions">
                         <a
                             class="button button-primary"
+                            href="https://chromewebstore.google.com/detail/qualitytube/gklikjaomeoncnhepdhbpojdjmofgbge"
+                            target="_blank"
+                            rel="noreferrer"
+                            >Install for Chrome
+                            <span aria-hidden="true">↗</span></a
+                        >
+                        <a
+                            class="button button-secondary"
                             href="https://addons.mozilla.org/en-US/firefox/addon/qualitytube/"
                             target="_blank"
                             rel="noreferrer"
@@ -65,25 +129,24 @@
                         >
                         <a
                             class="button button-secondary"
-                            href="https://github.com/gaurav7902/QualityTube/releases/latest"
+                            href="https://microsoftedge.microsoft.com/addons/detail/qualitytube/cckeonfnmginclhnellobafdmfooflgn"
                             target="_blank"
                             rel="noreferrer"
-                            >Get Chromium build
-                            <span aria-hidden="true">↗</span></a
+                            >Install for Edge <span aria-hidden="true">↗</span></a
                         >
                     </div>
                     <p class="microcopy">
-                        For Chrome, Edge, and Brave via Developer Mode. Free and
-                        open source.
+                        Free and open source. Works in Chrome, Firefox, and Edge.
                     </p>
                 </div>
                 <div
                     class="quality-display"
-                    aria-label="QualityTube quality selection preview"
+                    role="img"
+                    aria-label="Example quality menu with 2160p, or 4K, selected above lower resolutions."
                 >
-                    <div class="display-label">AVAILABLE QUALITY</div>
+                    <div class="display-label">EXAMPLE SELECTION</div>
                     <div class="display-main">
-                        <span>8K</span><strong>2160p</strong>
+                        <span>4K</span><strong>2160p selected</strong>
                     </div>
                     <div class="quality-list">
                         <div>
@@ -93,25 +156,22 @@
                         <div><span>1080p</span><b>AVAILABLE</b></div>
                         <div><span>Auto</span><b class="muted">SKIPPED</b></div>
                     </div>
-                    <div class="scan-line"></div>
                 </div>
             </section>
 
             <section class="ticker" aria-label="QualityTube benefits">
-                <span>HIGHER RESOLUTION</span><i>✦</i
-                ><span>NO DATA COLLECTION</span><i>✦</i
-                ><span>YOUTUBE + FIREFOX + CHROMIUM</span><i>✦</i
-                ><span>SUPER RESOLUTION READY</span>
+                <span>HIGHEST AVAILABLE QUALITY</span><i>✦</i
+                ><span>RUNS LOCALLY</span><i>✦</i
+                ><span>CHROME, FIREFOX, EDGE</span>
             </section>
 
             <section class="intro" id="how-it-works">
-                <p class="section-kicker">01 / The point</p>
+                <p class="section-kicker">How it works</p>
                 <div>
-                    <h2>For people who would rather spend data than pixels.</h2>
+                    <h2>It picks YouTube's best quality.</h2>
                     <p>
-                        Unlimited plan? Generous data cap? QualityTube is built
-                        for the simple preference: give me the best picture
-                        YouTube can offer, every time.
+                        It waits for ads to finish, skips Auto and unavailable
+                        options, then confirms the selected resolution.
                     </p>
                 </div>
             </section>
@@ -131,7 +191,7 @@
                 </article>
                 <article class="feature feature-dark">
                     <span class="feature-number">02</span>
-                    <h3>Quiet by design</h3>
+                    <h3>After the ad, not during</h3>
                     <p>
                         It waits for ads to finish and does not keep reopening
                         the player menu for the same video.
@@ -154,7 +214,7 @@
             <section class="install" id="install">
                 <div>
                     <p class="section-kicker">02 / Get started</p>
-                    <h2>Make the best quality the default.</h2>
+                    <h2>Get QualityTube for your browser.</h2>
                 </div>
                 <div class="install-options">
                     <a
@@ -188,7 +248,7 @@
                     >
                     <a
                         class="install-option"
-                        href="https://github.com/gaurav7902/QualityTube/releases/latest"
+                        href="https://chromewebstore.google.com/detail/qualitytube/gklikjaomeoncnhepdhbpojdjmofgbge"
                         target="_blank"
                         rel="noreferrer"
                         ><span class="browser-icon chromium" aria-hidden="true">
@@ -215,8 +275,26 @@
                                 />
                             </svg> </span
                         ><span
-                            ><strong>Chrome / Edge / Brave</strong
-                            ><small>Download the latest release</small></span
+                            ><strong>Chrome</strong
+                            ><small>Install from Chrome Web Store</small></span
+                        ><b>↗</b></a
+                    >
+                    <a
+                        class="install-option"
+                        href="https://microsoftedge.microsoft.com/addons/detail/qualitytube/cckeonfnmginclhnellobafdmfooflgn"
+                        target="_blank"
+                        rel="noreferrer"
+                        ><span class="browser-icon edge" aria-hidden="true">
+                            <svg viewBox="0 0 48 48" focusable="false">
+                                <path
+                                    fill="#0078D7"
+                                    d="M24 4a20 20 0 1 1-18.7 27.6c2.2 1.7 5 2.7 8 2.7 6.6 0 12-5.4 12-12 0-1.7-.4-3.3-1-4.8 3.1 1.1 6 3.3 8 6.2A14 14 0 0 0 24 12c-6.6 0-12 5.4-12 12 0 1.2.2 2.3.5 3.4A16 16 0 0 1 24 4Z"
+                                />
+                                <circle cx="24" cy="24" r="4" fill="#F4F1E9" />
+                            </svg> </span
+                        ><span
+                            ><strong>Microsoft Edge</strong
+                            ><small>Install from Edge Add-ons</small></span
                         ><b>↗</b></a
                     >
                 </div>
