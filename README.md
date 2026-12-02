@@ -82,6 +82,10 @@ Pushing a change to `extension/**`, `build-chrome.sh`, `build-firefox.sh`, or th
 
 QualityTube requests YouTube host access and `storage` permission for its enabled setting, has no background service worker, and does not collect, transmit, or sell any data. All extension files run locally; no network requests are made by the extension itself.
 
+## Contributing
+
+Contributions are welcome! Feel free to fork, improve, and submit pull requests or raise issues.
+
 ## Authors
 
 <div align="center">
