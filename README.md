@@ -2,12 +2,6 @@
 
 ![Tile](assets/promo-tile.svg)
 
-## Features
-
-[![Visit QualityTube](https://img.shields.io/badge/Website-Visit_QualityTube-D7FF48?style=for-the-badge&labelColor=17211F)](https://gaurav7902.github.io/QualityTube/)
-
-- **Selects Quality Automatically**: Applies the highest available quality on youtube video automatically.
-
 ## Installation
 
 ### Chrome / Edge / Brave / Chromium-based browsers
@@ -30,6 +24,12 @@ Available on Microsoft Edge Add-ons Store :)
 
 Click Here 👉
 [![Edge](https://img.shields.io/badge/Edge-Install-0078D7?logo=microsoft-edge&logoColor=white)](https://microsoftedge.microsoft.com/addons/detail/qualitytube/cckeonfnmginclhnellobafdmfooflgn)
+
+## Features
+
+[![Visit QualityTube](https://img.shields.io/badge/Website-Visit_QualityTube-D7FF48?style=for-the-badge&labelColor=17211F)](https://gaurav7902.github.io/QualityTube/)
+
+- **Selects Quality Automatically**: Applies the highest available quality on youtube video automatically.
 
 ## How it works
 

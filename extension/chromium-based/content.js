@@ -214,12 +214,14 @@ class YouTubeQualityController {
 
     getPaygatedQualityKeys(indicator) {
         const keys = new Set();
-        const escapedIndicator = indicator.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        const pattern =
-            new RegExp(
-                `key\\s*:\\s*['"]([^'"]+)['"][\\s\\S]{0,300}?paygatedIndicatorText\\s*:\\s*['"]${escapedIndicator}['"]`,
-                'gi',
-            );
+        const escapedIndicator = indicator.replace(
+            /[.*+?^${}()|[\]\\]/g,
+            '\\$&',
+        );
+        const pattern = new RegExp(
+            `key\\s*:\\s*['"]([^'"]+)['"][\\s\\S]{0,300}?paygatedIndicatorText\\s*:\\s*['"]${escapedIndicator}['"]`,
+            'gi',
+        );
         for (const script of document.scripts) {
             let match;
             while ((match = pattern.exec(script.textContent || ''))) {

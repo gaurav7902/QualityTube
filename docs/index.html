@@ -5,55 +5,77 @@
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta
             name="description"
-            content="QualityTube is a free browser extension that automatically selects the highest available video quality on YouTube, after ads finish."
+            content="QualityTube automatically picks the highest available YouTube video quality after ads finish. Free for Chrome, Firefox, and Edge, with no tracking."
         />
         <meta name="robots" content="index, follow, max-image-preview:large" />
+        <meta
+            name="googlebot"
+            content="index, follow, max-image-preview:large"
+        />
         <meta name="author" content="Gaurav" />
         <meta name="theme-color" content="#f4f1e9" />
-        <link rel="canonical" href="https://gaurav7902.github.io/QualityTube/" />
-        <title>QualityTube | Highest YouTube quality, automatically</title>
+        <link
+            rel="canonical"
+            href="https://gaurav7902.github.io/QualityTube/"
+        />
+        <title>QualityTube | Automatically Set YouTube Video Quality</title>
         <meta property="og:locale" content="en_US" />
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="QualityTube" />
         <meta
             property="og:title"
-            content="QualityTube | Highest YouTube quality, automatically"
+            content="QualityTube | Automatically Set YouTube Video Quality"
         />
         <meta
             property="og:description"
-            content="A free browser extension that selects the highest available video quality on YouTube, after ads finish."
+            content="A free YouTube quality extension that selects the highest available video quality after ads finish. Available for Chrome, Firefox, and Edge."
         />
-        <meta property="og:url" content="https://gaurav7902.github.io/QualityTube/" />
+        <meta
+            property="og:url"
+            content="https://gaurav7902.github.io/QualityTube/"
+        />
         <meta
             property="og:image"
             content="https://gaurav7902.github.io/QualityTube/assets/qualitytube-social-card.png"
         />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="600" />
-        <meta property="og:image:alt" content="QualityTube automatically selects the highest available YouTube video quality." />
+        <meta
+            property="og:image:alt"
+            content="QualityTube automatically selects the highest available YouTube video quality."
+        />
         <meta name="twitter:card" content="summary_large_image" />
         <meta
             name="twitter:title"
-            content="QualityTube | Highest YouTube quality, automatically"
+            content="QualityTube | Automatically Set YouTube Video Quality"
         />
         <meta
             name="twitter:description"
-            content="A free browser extension that selects the highest available video quality on YouTube, after ads finish."
+            content="A free YouTube quality extension that selects the highest available video quality after ads finish. Available for Chrome, Firefox, and Edge."
         />
         <meta
             name="twitter:image"
             content="https://gaurav7902.github.io/QualityTube/assets/qualitytube-social-card.png"
         />
-        <meta name="twitter:image:alt" content="QualityTube automatically selects the highest available YouTube video quality." />
+        <meta
+            name="twitter:image:alt"
+            content="QualityTube automatically selects the highest available YouTube video quality."
+        />
         <script type="application/ld+json">
             {
                 "@context": "https://schema.org",
                 "@type": "SoftwareApplication",
                 "name": "QualityTube",
                 "url": "https://gaurav7902.github.io/QualityTube/",
-                "description": "A free browser extension that automatically selects the highest available video quality on YouTube, after ads finish.",
+                "description": "A free browser extension that selects the highest enabled YouTube video quality after ads finish, skipping Auto and unavailable options.",
+                "image": "https://gaurav7902.github.io/QualityTube/assets/qualitytube-social-card.png",
+                "softwareVersion": "1.1.1",
                 "applicationCategory": "BrowserApplication",
                 "operatingSystem": "Chrome, Firefox, Microsoft Edge",
+                "browserRequirements": "Chrome, Firefox, or Microsoft Edge with YouTube access enabled",
+                "isAccessibleForFree": true,
+                "installUrl": "https://chromewebstore.google.com/detail/qualitytube/gklikjaomeoncnhepdhbpojdjmofgbge",
+                "sameAs": ["https://github.com/gaurav7902/QualityTube"],
                 "offers": {
                     "@type": "Offer",
                     "price": "0",
@@ -61,8 +83,10 @@
                 },
                 "featureList": [
                     "Automatically selects the highest available YouTube video quality",
-                    "Waits until ads finish before changing quality",
-                    "Runs locally and does not collect viewing data"
+                    "Waits for ads to finish and confirms YouTube accepted the selection",
+                    "Skips Auto and unavailable quality options",
+                    "Can prioritize Super Resolution when YouTube offers it",
+                    "Runs locally and does not collect or transmit viewing data"
                 ]
             }
         </script>
@@ -75,10 +99,10 @@
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
-            href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
             rel="stylesheet"
         />
-        <link rel="stylesheet" href="styles.css" />
+        <link rel="stylesheet" href="styles.css?v=2" />
     </head>
     <body>
         <header class="site-header">
@@ -103,12 +127,14 @@
             <section class="hero">
                 <div class="hero-copy">
                     <p class="eyebrow">
-                        <span class="status-dot"></span> A free extension for YouTube
+                        <span class="status-dot"></span> A free extension for
+                        YouTube
                     </p>
                     <h1>Highest YouTube quality. Automatically.</h1>
                     <p class="hero-text">
-                        QualityTube selects the highest available video quality
-                        for each YouTube video, after ads finish.
+                        QualityTube waits until ads finish, chooses the highest
+                        enabled YouTube video quality, and confirms the
+                        selection.
                     </p>
                     <div class="hero-actions">
                         <a
@@ -132,11 +158,13 @@
                             href="https://microsoftedge.microsoft.com/addons/detail/qualitytube/cckeonfnmginclhnellobafdmfooflgn"
                             target="_blank"
                             rel="noreferrer"
-                            >Install for Edge <span aria-hidden="true">↗</span></a
+                            >Install for Edge
+                            <span aria-hidden="true">↗</span></a
                         >
                     </div>
                     <p class="microcopy">
-                        Free and open source. Works in Chrome, Firefox, and Edge.
+                        Free and open source. Works in Chrome, Firefox, and
+                        Edge.
                     </p>
                 </div>
                 <div
@@ -170,8 +198,9 @@
                 <div>
                     <h2>It picks YouTube's best quality.</h2>
                     <p>
-                        It waits for ads to finish, skips Auto and unavailable
-                        options, then confirms the selected resolution.
+                        After ads finish, QualityTube skips Auto and unavailable
+                        options, then verifies YouTube applied the chosen
+                        resolution.
                     </p>
                 </div>
             </section>
