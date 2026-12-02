@@ -1,23 +1,15 @@
 # QualityTube
 
-### Quick Navigation
+![Tile](assets/promo-tile.svg)
 
-- [Overview](#overview)
-- [Quick install](#quick-install)
-    - [Firefox](#firefox)
-    - [Chrome / Edge / Brave](#chrome--edge--brave--chromium-based-browsers)
-- [How it works](#how-it-works)
-- [Settings](#settings)
-- [Packaging](#packaging)
-- [Privacy](#privacy)
-- [Authors](#authors)
-- [License](#license)
+## Installation
 
-## Overview
+### Chrome / Edge / Brave / Chromium-based browsers
 
-QualityTube is a lightweight, cross-browser (Chrome + Firefox) Manifest V3 extension that waits for the active YouTube ad to finish and then opens the player settings to choose the highest available quality. It only accepts a selection once YouTube marks it selected; unavailable tiers fall back to the next enabled option. It never treats YouTube's Auto-selected resolution as “already set” and remembers the current video during the page session so it does not keep reopening the settings menu just to check.
+Available on Chrome Web Store
 
-## Quick install
+Click Here 👉
+[![Chrome](https://img.shields.io/badge/Chrome-Install-4285F4?logo=google-chrome&logoColor=white)](https://chromewebstore.google.com/detail/qualitytube/gklikjaomeoncnhepdhbpojdjmofgbge)
 
 ### Firefox
 
@@ -33,14 +25,11 @@ Available on Microsoft Edge Add-ons Store :)
 Click Here 👉
 [![Edge](https://img.shields.io/badge/Edge-Install-0078D7?logo=microsoft-edge&logoColor=white)](https://microsoftedge.microsoft.com/addons/detail/qualitytube/cckeonfnmginclhnellobafdmfooflgn)
 
-### Chrome / Edge / Brave / Chromium-based browsers
+## Features
 
-1. Download from the [latest release](https://github.com/gaurav7902/QualityTube/releases/tag/v1.0.9).
-2. Unzip the file to a local folder.
-3. Open your Chromium-based browser and go to `chrome://extensions/`, `edge://extensions/`, or `brave://extensions/` as appropriate.
-4. Enable **Developer mode** (top right).
-5. Click **Load unpacked** and select `manifest.json` from the unzipped folder.
-6. Open https://www.youtube.com, play a video, and confirm the player selects the highest available resolution.
+[![Visit QualityTube](https://img.shields.io/badge/Website-Visit_QualityTube-D7FF48?style=for-the-badge&labelColor=17211F)](https://gaurav7902.github.io/QualityTube/)
+
+- **Selects Quality Automatically**: Applies the highest available quality on youtube video automatically.
 
 ## How it works
 
@@ -92,6 +81,10 @@ Pushing a change to `extension/**`, `build-chrome.sh`, `build-firefox.sh`, or th
 ## Privacy
 
 QualityTube requests YouTube host access and `storage` permission for its enabled setting, has no background service worker, and does not collect, transmit, or sell any data. All extension files run locally; no network requests are made by the extension itself.
+
+## Contributing
+
+Contributions are welcome! Feel free to fork, improve, and submit pull requests or raise issues.
 
 ## Authors
 
