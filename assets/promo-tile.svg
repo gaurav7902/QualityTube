@@ -27,9 +27,9 @@
     <text x="56" y="67" fill="#F4F1E9" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="800" text-anchor="middle">HD</text>
   </g>
 
-  <g transform="translate(78 216)">
+  <g transform="translate(78 282)">
     <text fill="#F7F3EA" font-family="Arial, Helvetica, sans-serif" font-size="82" font-weight="800">QualityTube</text>
-    <text y="68" fill="#17211F" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="700">Highest quality. Automatically.</text>
+    <text y="54" fill="#17211F" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="700">Highest quality. Automatically.</text>
   </g>
 
   <g transform="translate(664 96)" filter="url(#shadow)">
