@@ -70,7 +70,7 @@ Both build scripts package the shared files in `extension/src/` with the corresp
 ./build-firefox.sh   # creates qualitytube-firefox-<version>.zip in the repo root
 ```
 
-Pushing a change to the shared source, either manifest, either build script, or the [release workflow](.github/workflows/release-extension.yml) on `main` automatically publishes both archives to a GitHub release whose tag matches the `version` field in each manifest.
+Changes to the shared source, manifests, build scripts, or release workflow on `main` trigger a build and release. Both manifests must have the same version. If its tag already exists, the push-triggered run fails. A manual run can rebuild an existing release. [Release workflow](.github/workflows/release-extension.yml)
 
 ## Privacy
 
