@@ -27,6 +27,7 @@ class YouTubeQualityController {
         this.rejectedQualityLabels = new Set();
         this.superResolutionQualityKeys = new Set();
         this.enhancedBitrateQualityKeys = new Set();
+        this.paygatedQualityCache = new Map();
         this.activeVideoId = null;
         this.operationToken = 0;
         this.initStorage();
@@ -88,8 +89,7 @@ class YouTubeQualityController {
                         !!changes.restartAfterQuality.newValue;
                 }
                 if (changes.enabled) {
-                    if (changes.enabled)
-                        this.enabled = changes.enabled.newValue !== false;
+                    this.enabled = changes.enabled.newValue !== false;
                     this.operationToken += 1;
                     this.queueQuality(100);
                 }
@@ -137,10 +137,9 @@ class YouTubeQualityController {
             true,
         );
 
-        // YouTube can replace the player during SPA navigation without
-        // dispatching every player event. Watch only for a new player root;
-        // this avoids polling the whole page or reacting to ordinary UI DOM
-        // updates.
+        // Keep watching the document subtree because SPA navigation can
+        // insert the new player outside the old player's parent without
+        // dispatching a player event.
         new MutationObserver((records) => {
             for (const record of records) {
                 for (const node of record.addedNodes) {
@@ -233,12 +232,43 @@ class YouTubeQualityController {
             .toLowerCase();
     }
 
-    getSuperResolutionQualityKeys() {
-        return this.getPaygatedQualityKeys("super resolution");
+    getVideoPaygatedQualityKeys(videoId) {
+        const cached = this.paygatedQualityCache.get(videoId);
+        if (cached) return cached;
+
+        const sources = [];
+        for (const script of document.scripts) {
+            const source = script.textContent || "";
+            if (source.includes("paygatedIndicatorText")) sources.push(source);
+        }
+        const qualityKeys = {
+            superResolution: this.getPaygatedQualityKeys(
+                "super resolution",
+                sources,
+            ),
+            enhancedBitrate: this.getPaygatedQualityKeys(
+                "enhanced bitrate",
+                sources,
+            ),
+        };
+
+        // Bound the cache for long-lived YouTube tabs.
+        if (this.paygatedQualityCache.size >= 20) {
+            this.paygatedQualityCache.delete(
+                this.paygatedQualityCache.keys().next().value,
+            );
+        }
+        this.paygatedQualityCache.set(videoId, qualityKeys);
+        return qualityKeys;
     }
 
-    getPaygatedQualityKeys(indicator) {
+    getPaygatedQualityKeys(indicator, sources) {
         const keys = new Set();
+        const matchingSources = sources.filter((source) =>
+            source.toLowerCase().includes(indicator),
+        );
+        if (matchingSources.length === 0) return keys;
+
         const escapedIndicator = indicator.replace(
             /[.*+?^${}()|[\]\\]/g,
             "\\$&",
@@ -247,9 +277,9 @@ class YouTubeQualityController {
             `key\\s*:\\s*['"]([^'"]+)['"][\\s\\S]{0,300}?paygatedIndicatorText\\s*:\\s*['"]${escapedIndicator}['"]`,
             "gi",
         );
-        for (const script of document.scripts) {
+        for (const source of matchingSources) {
             let match;
-            while ((match = pattern.exec(script.textContent || ""))) {
+            while ((match = pattern.exec(source))) {
                 const quality = match[1].match(/\b\d{3,4}p\d*\b/i);
                 if (quality) keys.add(quality[0].toLowerCase());
             }
@@ -309,10 +339,10 @@ class YouTubeQualityController {
             // session from accumulating an unbounded list of watched ids.
             this.appliedVideos = {};
             this.rejectedQualityLabels.clear();
-            this.superResolutionQualityKeys =
-                this.getSuperResolutionQualityKeys();
-            this.enhancedBitrateQualityKeys =
-                this.getPaygatedQualityKeys("enhanced bitrate");
+            const {superResolution, enhancedBitrate} =
+                this.getVideoPaygatedQualityKeys(videoId);
+            this.superResolutionQualityKeys = superResolution;
+            this.enhancedBitrateQualityKeys = enhancedBitrate;
             this.operationToken += 1;
         }
 
@@ -330,6 +360,8 @@ class YouTubeQualityController {
         return `${videoId}:${this.hasPremium}:${this.preferSuperResolution}`;
     }
 
+    // The visible settings menu keeps this resilient to changes in YouTube's
+    // private quality APIs at the cost of a brief menu flicker.
     setQualityViaUI(player, videoId, skipReadinessCheck = false) {
         if (this.isClicking || this.isWaitingForSettings) return;
 
