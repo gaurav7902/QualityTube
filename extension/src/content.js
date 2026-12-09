@@ -1,4 +1,4 @@
-// YouTube Auto Quality - Content Script
+// QualityTube - Content Script
 //
 // 1. Ads: never touches the UI while an ad state is active
 //    the player; just re-checks shortly after.
