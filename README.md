@@ -65,7 +65,7 @@ QualityTube stores four preferences via `chrome.storage` (`enabled`, `hasPremium
 
 Build and extract the archive for the browser you want to test. In Chrome, go to `chrome://extensions`, enable **Developer mode**, choose **Load unpacked**, and select the extracted directory. In Firefox, go to `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on**, and select `manifest.json` in the extracted directory.
 
-Test with the reference videos in the [development notes](docs/dev.md).
+Use the reference videos in the [development notes](docs/dev.md) and follow the [manual test checklist](CONTRIBUTING.md#manual-test-checklist).
 
 ## License
 
