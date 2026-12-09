@@ -21,6 +21,7 @@ class YouTubeQualityController {
         this.enabled = true;
         this.hasPremium = false;
         this.restartAfterQuality = false;
+        this.preferSuperResolution = false;
         this.storageReady = false;
         this.appliedVideos = {};
         this.rejectedQualityLabels = new Set();
@@ -37,12 +38,19 @@ class YouTubeQualityController {
         if (storage) {
             this.storageGet(
                 storage,
-                {enabled: true, hasPremium: false, restartAfterQuality: false},
+                {
+                    enabled: true,
+                    hasPremium: false,
+                    restartAfterQuality: false,
+                    preferSuperResolution: false,
+                },
                 (items) => {
                     if (items) {
                         this.enabled = items.enabled !== false;
                         this.hasPremium = !!items.hasPremium;
                         this.restartAfterQuality = !!items.restartAfterQuality;
+                        this.preferSuperResolution =
+                            !!items.preferSuperResolution;
                     }
                     this.storageReady = true;
                     this.queueQuality(100);
@@ -63,6 +71,15 @@ class YouTubeQualityController {
             storageArea.onChanged.addListener((changes) => {
                 if (changes.hasPremium) {
                     this.hasPremium = !!changes.hasPremium.newValue;
+                    this.operationToken += 1;
+                    this.queueQuality(100);
+                }
+                if (changes.preferSuperResolution) {
+                    this.preferSuperResolution =
+                        !!changes.preferSuperResolution.newValue;
+                    delete this.appliedVideos[
+                        this.getAppliedKey(this.activeVideoId)
+                    ];
                     this.operationToken += 1;
                     this.queueQuality(100);
                 }
@@ -143,7 +160,10 @@ class YouTubeQualityController {
 
     queueQuality(delay) {
         clearTimeout(this.applyTimer);
-        this.applyTimer = setTimeout(() => this.setQuality(), delay);
+        this.applyTimer = setTimeout(() => {
+            this.applyTimer = null;
+            this.setQuality();
+        }, delay);
     }
 
     getPlayer() {
@@ -176,13 +196,18 @@ class YouTubeQualityController {
         });
     }
 
-    isSuperResolutionItem(item) {
-        if (!item) return false;
-        if (this.getItemLabel(item).includes("super resolution")) return true;
-        const match = this.getItemLabel(item).match(/\b\d{3,4}p\d*\b/i);
-        return (
-            !!match &&
-            this.superResolutionQualityKeys.has(match[0].toLowerCase())
+    isSuperResolutionItem(item, menuItems) {
+        const label = this.getItemLabel(item);
+        if (label.includes("super resolution")) return true;
+        const qualityKey = label.match(/\b\d{3,4}p\d*\b/i)?.[0];
+        if (!this.superResolutionQualityKeys.has(qualityKey)) return false;
+
+        // A key shared by multiple rows cannot identify the upscaled row.
+        return !menuItems.some(
+            (otherItem) =>
+                otherItem !== item &&
+                this.getItemLabel(otherItem).match(/\b\d{3,4}p\d*\b/i)?.[0] ===
+                    qualityKey,
         );
     }
 
@@ -293,12 +318,16 @@ class YouTubeQualityController {
 
         // Skip repeated player-update events after this page has applied a
         // quality to this exact video.
-        const appliedKey = `${videoId}:${this.hasPremium ? "premium" : "standard"}`;
+        const appliedKey = this.getAppliedKey(videoId);
         if (videoId && this.appliedVideos[appliedKey]) {
             return;
         }
 
         this.setQualityViaUI(player, videoId);
+    }
+
+    getAppliedKey(videoId) {
+        return `${videoId}:${this.hasPremium}:${this.preferSuperResolution}`;
     }
 
     setQualityViaUI(player, videoId, skipReadinessCheck = false) {
@@ -440,6 +469,8 @@ class YouTubeQualityController {
             ) {
                 this.closeSettingsMenu(player);
                 this.isClicking = false;
+                // A settings change may have requeued while the menu was busy.
+                if (!this.applyTimer) this.queueQuality(100);
                 return;
             }
             // Bail immediately if an ad started while we were waiting.
@@ -460,32 +491,43 @@ class YouTubeQualityController {
                           settingsMenu.querySelectorAll(
                               ".ytp-quality-menu .ytp-menuitem, .ytp-quality-menu [role='menuitemradio'], [role='menuitemradio']",
                           ),
-                      ).filter(
-                          (item) =>
-                              this.getResolution(item) > 0 ||
-                              this.isSuperResolutionItem(item),
                       )
                     : [];
 
-            const qualityItems = rawQualityItems.filter((item) => {
-                const label = item.textContent.trim();
-                return (
-                    !/^auto\b/i.test(label) &&
-                    !this.isDisabled(item) &&
-                    (this.hasPremium || !this.isEnhancedBitrateItem(item)) &&
-                    !this.rejectedQualityLabels.has(label)
+            const qualityItems = rawQualityItems
+                .filter((item) => {
+                    const label = item.textContent.trim();
+                    return (
+                        !/^auto\b/i.test(label) &&
+                        !this.isDisabled(item) &&
+                        (this.hasPremium ||
+                            !this.isEnhancedBitrateItem(item)) &&
+                        !this.rejectedQualityLabels.has(label)
+                    );
+                })
+                .map((item) => ({
+                    item,
+                    resolution: this.getResolution(item),
+                    superResolution: this.isSuperResolutionItem(
+                        item,
+                        rawQualityItems,
+                    ),
+                }))
+                .filter(
+                    ({resolution, superResolution}) =>
+                        resolution > 0 ||
+                        (this.preferSuperResolution && superResolution),
                 );
-            });
 
             const targetQuality = qualityItems.sort((first, second) => {
-                const firstSuper = this.isSuperResolutionItem(first) ? 1 : 0;
-                const secondSuper = this.isSuperResolutionItem(second) ? 1 : 0;
-                if (firstSuper !== secondSuper) {
-                    return secondSuper - firstSuper;
-                }
-
-                return this.getResolution(second) - this.getResolution(first);
-            })[0];
+                const resolutionOrder = second.resolution - first.resolution;
+                const superResolutionOrder =
+                    Number(second.superResolution) -
+                    Number(first.superResolution);
+                return this.preferSuperResolution
+                    ? superResolutionOrder || resolutionOrder
+                    : resolutionOrder || -superResolutionOrder;
+            })[0]?.item;
 
             if (targetQuality) {
                 const selectedQuality = targetQuality.textContent.trim();
@@ -575,9 +617,7 @@ class YouTubeQualityController {
 
             if (wasSelected) {
                 if (videoId) {
-                    this.appliedVideos[
-                        `${videoId}:${this.hasPremium ? "premium" : "standard"}`
-                    ] = true;
+                    this.appliedVideos[this.getAppliedKey(videoId)] = true;
                 }
                 if (this.restartAfterQuality) this.restartFromBeginning(player);
                 return;

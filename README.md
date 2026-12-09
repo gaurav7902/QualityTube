@@ -45,25 +45,19 @@ The extension does not rely on YouTube's `Auto` option. It ranks the available e
 
 Selection works like this:
 
-- If a quality item is labeled `Super Resolution`, it is always preferred over any numeric resolution.
 - Disabled entries are automatically skipped.
 - A choice is recorded only after YouTube marks it selected. A rejected tier is skipped and the next enabled choice is tried.
 - `Auto` is never treated as a valid target and is always skipped.
-- After filtering, the extension prefers `Super Resolution` first, then the greatest numeric resolution (8K → 4K → 1440p → 1080p → etc.).
+- By default, the extension picks the greatest numeric resolution (8K → 4K → 1440p → 1080p), with native quality winning ties.
+- With **Prefer Super Resolution** enabled, eligible Super Resolution entries rank first, then by numeric resolution.
 
 This means the extension selects the best eligible quality. Enable the YouTube Premium option when the account can use entries marked Premium or Enhanced bitrate.
 
-**Super Resolution Support**: The extension detects and prioritizes YouTube's Super Resolution option when available, which provides AI-enhanced quality beyond the source resolution.
-
 ## Settings
 
-The popup provides two controls:
-
-- **Super Resolution** and **YouTube Premium**. Leave it off for non-Premium accounts so those entries are skipped before any click.
-
-- **Restart after applying quality** is off by default. When enabled, it seeks to 0:00 after YouTube confirms the new quality; it does not start a paused video.
-
+- **Enable automatic quality** is on by default.
 - **YouTube Premium** allows entries marked by YouTube as Premium, including Enhanced bitrate. Leave it off for non-Premium accounts so those entries are skipped before any click.
+- **Prefer Super Resolution** is off by default. Changing it rechecks quality on the current video.
 - **Restart after applying quality** is off by default. When enabled, it seeks to 0:00 after YouTube confirms the new quality; it does not start a paused video.
   The extension remembers the handled current video during the page session. A full page reload starts a fresh session and applies quality again.
 

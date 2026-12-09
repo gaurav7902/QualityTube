@@ -2,6 +2,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const closeButton = document.getElementById("close");
     const enabledCheckbox = document.getElementById("enabled");
     const premiumCheckbox = document.getElementById("has-premium");
+    const superResolutionCheckbox = document.getElementById(
+        "prefer-super-resolution",
+    );
     const restartCheckbox = document.getElementById("restart-after-quality");
 
     if (closeButton) {
@@ -37,13 +40,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (storage) {
         getStorage(
-            {enabled: true, hasPremium: false, restartAfterQuality: false},
+            {
+                enabled: true,
+                hasPremium: false,
+                restartAfterQuality: false,
+                preferSuperResolution: false,
+            },
             (items) => {
                 if (items) {
                     if (enabledCheckbox)
                         enabledCheckbox.checked = items.enabled !== false;
                     if (premiumCheckbox)
                         premiumCheckbox.checked = !!items.hasPremium;
+                    if (superResolutionCheckbox)
+                        superResolutionCheckbox.checked =
+                            !!items.preferSuperResolution;
                     if (restartCheckbox)
                         restartCheckbox.checked = !!items.restartAfterQuality;
                 }
@@ -58,6 +69,13 @@ document.addEventListener("DOMContentLoaded", () => {
         if (premiumCheckbox) {
             premiumCheckbox.addEventListener("change", () =>
                 setStorage({hasPremium: premiumCheckbox.checked}),
+            );
+        }
+        if (superResolutionCheckbox) {
+            superResolutionCheckbox.addEventListener("change", () =>
+                setStorage({
+                    preferSuperResolution: superResolutionCheckbox.checked,
+                }),
             );
         }
         if (restartCheckbox) {
