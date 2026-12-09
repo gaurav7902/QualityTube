@@ -53,9 +53,9 @@ class YouTubeQualityController {
         }
 
         const storageArea =
-            typeof chrome !== 'undefined' && chrome.storage
+            typeof chrome !== "undefined" && chrome.storage
                 ? chrome.storage
-                : typeof browser !== 'undefined' && browser.storage
+                : typeof browser !== "undefined" && browser.storage
                   ? browser.storage
                   : null;
 
@@ -81,10 +81,10 @@ class YouTubeQualityController {
     }
 
     getStorage() {
-        if (typeof chrome !== 'undefined' && chrome.storage) {
+        if (typeof chrome !== "undefined" && chrome.storage) {
             return chrome.storage.sync || chrome.storage.local;
         }
-        if (typeof browser !== 'undefined' && browser.storage) {
+        if (typeof browser !== "undefined" && browser.storage) {
             return browser.storage.sync || browser.storage.local;
         }
         return null;
@@ -93,7 +93,7 @@ class YouTubeQualityController {
     storageGet(storage, defaults, callback) {
         try {
             const result = storage.get(defaults, callback);
-            if (result && typeof result.then === 'function')
+            if (result && typeof result.then === "function")
                 result.then(callback);
         } catch (_error) {
             storage.get(defaults).then(callback);
@@ -101,17 +101,17 @@ class YouTubeQualityController {
     }
 
     initialize() {
-        document.addEventListener('yt-navigate-finish', () => {
+        document.addEventListener("yt-navigate-finish", () => {
             this.operationToken += 1;
             this.queueQuality(1500);
         });
 
-        window.addEventListener('yt-player-updated', () => {
+        window.addEventListener("yt-player-updated", () => {
             this.queueQuality(800);
         });
 
         document.addEventListener(
-            'loadedmetadata',
+            "loadedmetadata",
             (event) => {
                 if (event.target instanceof HTMLVideoElement) {
                     this.queueQuality(1000);
@@ -129,7 +129,7 @@ class YouTubeQualityController {
                 for (const node of record.addedNodes) {
                     if (
                         node.nodeType === Node.ELEMENT_NODE &&
-                        node.id === 'movie_player'
+                        node.id === "movie_player"
                     ) {
                         this.queueQuality(800);
                         return;
@@ -147,14 +147,14 @@ class YouTubeQualityController {
     }
 
     getPlayer() {
-        return document.querySelector('#movie_player');
+        return document.querySelector("#movie_player");
     }
 
     isAdShowing(player) {
         if (!player) return false;
         if (
-            player.classList.contains('ad-showing') ||
-            player.classList.contains('ad-interrupting')
+            player.classList.contains("ad-showing") ||
+            player.classList.contains("ad-interrupting")
         ) {
             return true;
         }
@@ -164,13 +164,13 @@ class YouTubeQualityController {
         // button is never clicked in that gap.
         return Array.from(
             player.querySelectorAll(
-                '.ytp-ad-player-overlay, .ytp-ad-skip-button, .ytp-ad-skip-button-modern, .ytp-ad-preview-container',
+                ".ytp-ad-player-overlay, .ytp-ad-skip-button, .ytp-ad-skip-button-modern, .ytp-ad-preview-container",
             ),
         ).some((element) => {
             const style = window.getComputedStyle(element);
             return (
-                style.display !== 'none' &&
-                style.visibility !== 'hidden' &&
+                style.display !== "none" &&
+                style.visibility !== "hidden" &&
                 element.getClientRects().length > 0
             );
         });
@@ -178,7 +178,7 @@ class YouTubeQualityController {
 
     isSuperResolutionItem(item) {
         if (!item) return false;
-        if (this.getItemLabel(item).includes('super resolution')) return true;
+        if (this.getItemLabel(item).includes("super resolution")) return true;
         const match = this.getItemLabel(item).match(/\b\d{3,4}p\d*\b/i);
         return (
             !!match &&
@@ -188,7 +188,7 @@ class YouTubeQualityController {
 
     isEnhancedBitrateItem(item) {
         if (!item) return false;
-        if (this.getItemLabel(item).includes('enhanced bitrate')) return true;
+        if (this.getItemLabel(item).includes("enhanced bitrate")) return true;
         const match = this.getItemLabel(item).match(/\b\d{3,4}p\d*\b/i);
         return (
             !!match &&
@@ -199,32 +199,32 @@ class YouTubeQualityController {
     getItemLabel(item) {
         return [
             item.textContent,
-            item.getAttribute('aria-label'),
-            item.getAttribute('data-tooltip-text'),
-            item.getAttribute('title'),
+            item.getAttribute("aria-label"),
+            item.getAttribute("data-tooltip-text"),
+            item.getAttribute("title"),
         ]
             .filter(Boolean)
-            .join(' ')
+            .join(" ")
             .toLowerCase();
     }
 
     getSuperResolutionQualityKeys() {
-        return this.getPaygatedQualityKeys('super resolution');
+        return this.getPaygatedQualityKeys("super resolution");
     }
 
     getPaygatedQualityKeys(indicator) {
         const keys = new Set();
         const escapedIndicator = indicator.replace(
             /[.*+?^${}()|[\]\\]/g,
-            '\\$&',
+            "\\$&",
         );
         const pattern = new RegExp(
             `key\\s*:\\s*['"]([^'"]+)['"][\\s\\S]{0,300}?paygatedIndicatorText\\s*:\\s*['"]${escapedIndicator}['"]`,
-            'gi',
+            "gi",
         );
         for (const script of document.scripts) {
             let match;
-            while ((match = pattern.exec(script.textContent || ''))) {
+            while ((match = pattern.exec(script.textContent || ""))) {
                 const quality = match[1].match(/\b\d{3,4}p\d*\b/i);
                 if (quality) keys.add(quality[0].toLowerCase());
             }
@@ -238,7 +238,7 @@ class YouTubeQualityController {
     getVideoId(player) {
         try {
             const url = new URL(location.href);
-            const queryVideoId = url.searchParams.get('v');
+            const queryVideoId = url.searchParams.get("v");
             if (queryVideoId) return queryVideoId;
             const pathMatch = url.pathname.match(
                 /\/(?:shorts|embed)\/([^/?#]+)/,
@@ -248,7 +248,7 @@ class YouTubeQualityController {
             /* ignore */
         }
         try {
-            if (typeof player.getVideoData === 'function') {
+            if (typeof player.getVideoData === "function") {
                 const data = player.getVideoData();
                 if (data && data.video_id) return data.video_id;
             }
@@ -287,13 +287,13 @@ class YouTubeQualityController {
             this.superResolutionQualityKeys =
                 this.getSuperResolutionQualityKeys();
             this.enhancedBitrateQualityKeys =
-                this.getPaygatedQualityKeys('enhanced bitrate');
+                this.getPaygatedQualityKeys("enhanced bitrate");
             this.operationToken += 1;
         }
 
         // Skip repeated player-update events after this page has applied a
         // quality to this exact video.
-        const appliedKey = `${videoId}:${this.hasPremium ? 'premium' : 'standard'}`;
+        const appliedKey = `${videoId}:${this.hasPremium ? "premium" : "standard"}`;
         if (videoId && this.appliedVideos[appliedKey]) {
             return;
         }
@@ -306,7 +306,7 @@ class YouTubeQualityController {
 
         // Do not interfere with a settings menu the viewer already opened.
         // Requeue so this is not a one-shot failure once it is closed.
-        if (player.classList.contains('ytp-settings-menu-visible')) {
+        if (player.classList.contains("ytp-settings-menu-visible")) {
             this.queueQuality(1500);
             return;
         }
@@ -319,7 +319,7 @@ class YouTubeQualityController {
             return;
         }
 
-        const settingsButton = player.querySelector('.ytp-settings-button');
+        const settingsButton = player.querySelector(".ytp-settings-button");
         if (!settingsButton) return;
 
         // Recheck at the last possible moment: an ad can start after the
@@ -346,20 +346,20 @@ class YouTubeQualityController {
     }
 
     closeSettingsMenu(player) {
-        if (!player.classList.contains('ytp-settings-menu-visible')) return;
-        const settingsButton = player.querySelector('.ytp-settings-button');
+        if (!player.classList.contains("ytp-settings-menu-visible")) return;
+        const settingsButton = player.querySelector(".ytp-settings-button");
         if (settingsButton) settingsButton.click();
     }
 
     getVisibleSettingsMenu(player) {
-        return Array.from(player.querySelectorAll('.ytp-settings-menu')).find(
+        return Array.from(player.querySelectorAll(".ytp-settings-menu")).find(
             (menu) => {
                 const style = window.getComputedStyle(menu);
                 return (
                     !menu.hidden &&
-                    menu.getAttribute('aria-hidden') !== 'true' &&
-                    style.display !== 'none' &&
-                    style.visibility !== 'hidden' &&
+                    menu.getAttribute("aria-hidden") !== "true" &&
+                    style.display !== "none" &&
+                    style.visibility !== "hidden" &&
                     menu.getClientRects().length > 0
                 );
             },
@@ -372,13 +372,13 @@ class YouTubeQualityController {
                 '.ytp-panel-menu .ytp-menuitem, .ytp-panel-menu [role="menuitem"]',
             ),
         ).find((item) => {
-            const value = item.querySelector('.ytp-menuitem-content');
+            const value = item.querySelector(".ytp-menuitem-content");
             return (
                 value &&
                 (/\b\d{3,4}p(?:\d+)?\b/i.test(value.textContent) ||
                     /\bquality\b/i.test(this.getItemLabel(item))) &&
-                item.getAttribute('role') === 'menuitem' &&
-                item.getAttribute('aria-haspopup') === 'true'
+                item.getAttribute("role") === "menuitem" &&
+                item.getAttribute("aria-haspopup") === "true"
             );
         });
     }
@@ -545,8 +545,8 @@ class YouTubeQualityController {
 
     isDisabled(item) {
         return (
-            item.hasAttribute('disabled') ||
-            item.getAttribute('aria-disabled') === 'true'
+            item.hasAttribute("disabled") ||
+            item.getAttribute("aria-disabled") === "true"
         );
     }
 
@@ -557,11 +557,11 @@ class YouTubeQualityController {
             // settings menu is YouTube's normal success signal after a
             // quality choice, so do not falsely blacklist that choice.
             const menuClosed = !player.classList.contains(
-                'ytp-settings-menu-visible',
+                "ytp-settings-menu-visible",
             );
             const wasSelected =
-                item.getAttribute('aria-checked') === 'true' ||
-                item.classList.contains('ytp-menuitem-selected') ||
+                item.getAttribute("aria-checked") === "true" ||
+                item.classList.contains("ytp-menuitem-selected") ||
                 menuClosed;
             this.isClicking = false;
 
@@ -576,7 +576,7 @@ class YouTubeQualityController {
             if (wasSelected) {
                 if (videoId) {
                     this.appliedVideos[
-                        `${videoId}:${this.hasPremium ? 'premium' : 'standard'}`
+                        `${videoId}:${this.hasPremium ? "premium" : "standard"}`
                     ] = true;
                 }
                 if (this.restartAfterQuality) this.restartFromBeginning(player);
@@ -594,7 +594,7 @@ class YouTubeQualityController {
 
     restartFromBeginning(player) {
         try {
-            if (typeof player.seekTo === 'function') {
+            if (typeof player.seekTo === "function") {
                 player.seekTo(0, true);
                 return;
             }
@@ -603,10 +603,10 @@ class YouTubeQualityController {
             // available from the content-script world.
         }
 
-        const video = player.querySelector('video');
+        const video = player.querySelector("video");
         if (!video) return;
         try {
-            if (typeof video.fastSeek === 'function') video.fastSeek(0);
+            if (typeof video.fastSeek === "function") video.fastSeek(0);
             else video.currentTime = 0;
         } catch (_error) {
             // Seeking is best effort; a stream can briefly be non-seekable.

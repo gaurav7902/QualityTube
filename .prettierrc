@@ -2,11 +2,8 @@
     "tabWidth": 4,
     "endOfLine": "lf",
 
-    "bracketSameLine": false,
+    "bracketSameLine": true,
     "bracketSpacing": false,
-
-    "singleQuote": true,
-    "jsxSingleQuote": true,
 
     "semi": true,
     "trailingComma": "all",
