@@ -5,7 +5,9 @@ on:
         branches:
             - main
         paths:
-            - "extension/**"
+            - "extension/src/**"
+            - "extension/chromium-based/manifest.json"
+            - "extension/firefox/manifest.json"
             - "build-chrome.sh"
             - "build-firefox.sh"
             - ".github/workflows/release-extension.yml"

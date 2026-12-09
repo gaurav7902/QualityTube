@@ -9,15 +9,22 @@ for command_name in jq zip; do
 done
 
 root_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-source_dir="$root_dir/extension/firefox"
-manifest="$source_dir/manifest.json"
+source_dir="$root_dir/extension/src"
+manifest="$root_dir/extension/firefox/manifest.json"
 archive="$root_dir/qualitytube-firefox-$(jq -r '.version' "$manifest").zip"
 
-rm -f "$archive"
+temp_dir="$(mktemp -d)"
+trap 'rm -rf "$temp_dir"' EXIT
+
+mkdir "$temp_dir/extension"
+cp -R "$source_dir/." "$temp_dir/extension/"
+cp "$manifest" "$temp_dir/extension/manifest.json"
 
 (
-    cd "$source_dir"
-    zip -qr "$archive" .
+    cd "$temp_dir/extension"
+    zip -qr "$temp_dir/extension.zip" .
 )
+
+mv -f "$temp_dir/extension.zip" "$archive"
 
 printf 'Created %s\n' "$archive"

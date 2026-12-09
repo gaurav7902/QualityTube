@@ -69,14 +69,14 @@ The popup provides two controls:
 
 ## Packaging
 
-Two shell scripts at the project root build the release archives and match the names produced by the GitHub Actions workflow in `.github/workflows/release-extension.yml`:
+Both build scripts package the shared files in `extension/src/` with the corresponding browser manifest at the root of the archive. The Chrome manifest lives in `extension/chromium-based/` and the Firefox manifest lives in `extension/firefox/`.
 
 ```bash
 ./build-chrome.sh    # creates qualitytube-chrome-<version>.zip in the repo root
 ./build-firefox.sh   # creates qualitytube-firefox-<version>.zip in the repo root
 ```
 
-Pushing a change to `extension/**`, `build-chrome.sh`, `build-firefox.sh`, or the workflow on `main` automatically publishes both archives to a GitHub release whose tag matches the `version` field in each manifest.
+Pushing a change to the shared source, either manifest, either build script, or the [release workflow](.github/workflows/release-extension.yml) on `main` automatically publishes both archives to a GitHub release whose tag matches the `version` field in each manifest.
 
 ## Privacy
 
