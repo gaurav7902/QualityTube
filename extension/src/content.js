@@ -137,11 +137,17 @@ class YouTubeQualityController {
             true,
         );
 
-        // Keep watching the document subtree because SPA navigation can
-        // insert the new player outside the old player's parent without
-        // dispatching a player event.
+        // SPA navigation can insert a new player without a player event.
+        // Expanding the miniplayer can also reuse the existing player.
         new MutationObserver((records) => {
             for (const record of records) {
+                if (
+                    record.type === "attributes" &&
+                    !record.target.hasAttribute("miniplayer-is-active")
+                ) {
+                    this.queueQuality(800);
+                    return;
+                }
                 for (const node of record.addedNodes) {
                     if (
                         node.nodeType === Node.ELEMENT_NODE &&
@@ -152,7 +158,11 @@ class YouTubeQualityController {
                     }
                 }
             }
-        }).observe(document.documentElement, {childList: true, subtree: true});
+        }).observe(document.documentElement, {
+            childList: true,
+            subtree: true,
+            attributeFilter: ["miniplayer-is-active"],
+        });
 
         this.queueQuality(1200);
     }
@@ -167,6 +177,10 @@ class YouTubeQualityController {
 
     getPlayer() {
         return document.querySelector("#movie_player");
+    }
+
+    isMinimized(player) {
+        return !!player.closest(".ytp-player-minimized, ytd-miniplayer");
     }
 
     isAdShowing(player) {
@@ -322,6 +336,7 @@ class YouTubeQualityController {
         const player = this.getPlayer();
         if (!player || this.isClicking || !this.storageReady || !this.enabled)
             return;
+        if (this.isMinimized(player)) return;
 
         // No quality menu exists during an ad, and poking at player
         // controls mid-ad is exactly the kind of thing that causes odd
@@ -363,7 +378,12 @@ class YouTubeQualityController {
     // The visible settings menu keeps this resilient to changes in YouTube's
     // private quality APIs at the cost of a brief menu flicker.
     setQualityViaUI(player, videoId, skipReadinessCheck = false) {
-        if (this.isClicking || this.isWaitingForSettings) return;
+        if (
+            this.isClicking ||
+            this.isWaitingForSettings ||
+            this.isMinimized(player)
+        )
+            return;
 
         // Do not interfere with a settings menu the viewer already opened.
         // Requeue so this is not a one-shot failure once it is closed.
@@ -407,6 +427,7 @@ class YouTubeQualityController {
     }
 
     closeSettingsMenu(player) {
+        if (this.isMinimized(player)) return;
         if (!player.classList.contains("ytp-settings-menu-visible")) return;
         const settingsButton = player.querySelector(".ytp-settings-button");
         if (settingsButton) settingsButton.click();
@@ -455,10 +476,14 @@ class YouTubeQualityController {
             settled = true;
             if (observer) observer.disconnect();
             this.isWaitingForSettings = false;
-            callback();
+            callback?.();
         };
 
         const openOrRetry = (allowUnreadyMenu = false) => {
+            if (this.isMinimized(player)) {
+                finish();
+                return;
+            }
             if (
                 operationToken !== this.operationToken ||
                 videoId !== this.getVideoId(player)
@@ -495,6 +520,10 @@ class YouTubeQualityController {
         operationToken = this.operationToken,
     ) {
         const attemptApplyQuality = () => {
+            if (this.isMinimized(player)) {
+                this.isClicking = false;
+                return;
+            }
             if (
                 operationToken !== this.operationToken ||
                 videoId !== this.getVideoId(player)
@@ -626,6 +655,9 @@ class YouTubeQualityController {
 
     confirmQualitySelection(player, item, label, videoId, operationToken) {
         setTimeout(() => {
+            this.isClicking = false;
+            if (this.isMinimized(player)) return;
+
             // Some player versions close and replace the quality submenu
             // before updating the old menu item's aria state. A closed
             // settings menu is YouTube's normal success signal after a
@@ -637,8 +669,6 @@ class YouTubeQualityController {
                 item.getAttribute("aria-checked") === "true" ||
                 item.classList.contains("ytp-menuitem-selected") ||
                 menuClosed;
-            this.isClicking = false;
-
             if (
                 operationToken !== this.operationToken ||
                 this.isAdShowing(player)
